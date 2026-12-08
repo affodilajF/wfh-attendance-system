@@ -210,7 +210,7 @@ erDiagram
 
 ## Endpoint
 
-Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/api`.
+Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:8080/api`.
 
 | Hal | Aturan |
 |---|---|
@@ -242,7 +242,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/
 
 ### Prequesites
 
-- Docker Desktop
+- Docker
 - Node.js 22 (untuk seed)
 
 ### Steps
@@ -250,7 +250,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/
 1. Clone repo lalu masuk ke folder project:
 
    ```bash
-   git clone <url-repo>
+   git clone https://github.com/affodilajF/wfh-attendance-system
    cd wfh-attendance-system
    ```
 
@@ -267,7 +267,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/
    ```
 
 
-4. Install dependensi lalu isi data contoh:
+4. Install dependensi lalu lakukan database seed:
 
    ```bash
    cd backend
