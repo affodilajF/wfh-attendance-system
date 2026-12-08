@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/identity"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL_IDENTITY")
+}
+
+enum Role {
+  HRD
+  EMPLOYEE
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique @db.VarChar(255)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  role         Role
+  createdBy    String?   @map("created_by")
+  updatedBy    String?   @map("updated_by")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  employee     Employee?
+
+  @@map("users")
+}
+
+model Employee {
+  id         String   @id 
+  name       String   @db.VarChar(255)
+  position   String   @db.VarChar(255)
+  department String   @db.VarChar(255)
+  createdBy  String?  @map("created_by")
+  updatedBy  String?  @map("updated_by")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  user       User     @relation(fields: [id], references: [id])
+
+  @@map("employees")
+}

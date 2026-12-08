@@ -1,0 +1,40 @@
+# Dependensi dan build
+node_modules
+dist
+dist-ssr
+.env
+*.local
+
+# Upload
+uploads/
+backend/apps/*/generated/
+
+# Log
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor dan OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Lokal dan sensitif
+.claude/settings.local.json
+cookies*.txt
+CMDS.MD
+artifact/
+
+# Build dan test (frontend dan backend)
+*.tsbuildinfo
+coverage/
