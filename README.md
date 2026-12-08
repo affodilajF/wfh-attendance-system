@@ -14,37 +14,7 @@
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    FE["Browser (Aplikasi Web React)"]
-
-    subgraph DOCKER["Docker Compose Network"]
-        NGINX["Nginx :8080<br/>web + proxy /api"]
-        GW["API Gateway :3000"]
-        AE["Identity & Access Service :3001"]
-        ATT["Attendance Service :3002"]
-
-        FILES[("Volume uploads (foto presensi)")]
-
-        subgraph MYSQL_AE["Container MySQL identity-access :3306"]
-            DB_AE[("Database identity_access")]
-        end
-
-        subgraph MYSQL_ATT["Container MySQL attendance :3307"]
-            DB_ATT[("Database attendance")]
-        end
-    end
-
-    FE -->|"HTTP request"| NGINX
-    NGINX -->|"/api/*"| GW
-    GW --> AE
-    GW --> ATT
-
-    AE --> DB_AE
-    ATT --> DB_ATT
-    ATT --> FILES
-    ATT -.->|"/internal/*"| AE
-```
+![alt text](arch.png)
 
 | Komponen | Peran |
 |---|---|
@@ -65,7 +35,7 @@ Aturan utama:
 
 ## Use Case
 
-Hasil analisis requirement dan edge case ada di file `requirement-analysis.md`.
+Hasil analisis requirement dan edge case ada di file [requirement-analysis.md](requirement-analysis.md).
 
 Role: Karyawan (`EMPLOYEE`) dan Admin HRD (`HRD`).
 
@@ -238,7 +208,7 @@ erDiagram
 | attendance | attendances | `attendances_employee_id_checked_in_at_idx` | `employee_id`, `checked_in_at` | INDEX | Riwayat presensi per karyawan yang diurutkan berdasarkan waktu clockk-in  |
 
 
-## Endpoints
+## Endpoint
 
 Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/api`.
 
@@ -249,7 +219,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/
 | Waktu | ISO 8601 UTC, contoh `2026-12-05T01:30:00.000Z` |
 | Tanggal presensi | Berformat `YYYY-MM-DD`, berdasarkan Asia/Jakarta |
 
-### Daftar endpoint
+### Endpoints
 
 | Method | Endpoint | Akses | Fungsi |
 |---|---|---|---|
@@ -316,7 +286,3 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:3000/
    | Karyawan | `andi@perusahaan.com` | `Karyawan123` |
    | Karyawan | `dewi@perusahaan.com` | `Karyawan123` |
 
-
-
-
-# wfh-attendance-system
