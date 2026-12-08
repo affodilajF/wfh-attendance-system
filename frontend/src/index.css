@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand */
+  --color-primary: #016a71;
+  --color-primary-hover: #01545a;
+  /* Derived: dark teal, hover state for primary actions */
+  --color-primary-soft: #dbeaea;
+  /* Derived: same as accent-tint, background for the active menu item */
+  --color-on-primary: #ffffff;
+
+  /* Accent teal, only for badges and plan highlights */
+  --color-accent: #016a71;
+  --color-accent-bright: #32b8c6;
+  --color-accent-tint: #dbeaea;
+  --color-accent-deep: #014349;
+  /* Derived: darker teal for table headers, kept distinct from the primary button */
+
+  /* Orange marks the EMPLOYEE role. Not in DESIGN.md; derived from Tailwind's orange palette. */
+  --color-orange: #c2410c;
+  /* orange-700: badge text and outline */
+  --color-orange-soft: #ffedd5;
+  /* orange-100: badge background */
+
+  /* Surfaces */
+  --color-background: #fbfbfb;
+  /* canvas */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f3f3;
+  /* surface-subtle: row hover, skeleton loaders */
+  --color-surface-tonal: #ebebeb;
+  --color-toggle-track: #eef1f1;
+
+  /* Text */
+  --color-text: #0b2833;
+  /* ink */
+  --color-text-muted: #475d65;
+  /* ink-muted */
+  --color-text-subtle: #839297;
+  /* ink-subtle: placeholders, footer */
+  --color-ink-deep: #15171b;
+
+  /* Borders */
+  --color-border: #eaeced;
+  /* hairline-soft: card outline */
+  --color-hairline: #d7dbdd;
+  /* hairline: dividers, outline borders */
+  --color-border-control: #839297;
+  /* Derived: ink-subtle, so input borders meet the 3:1 contrast ratio */
+
+  /* Status */
+  --color-disabled: #929292;
+  --color-success: #016b1d;
+  /* positive */
+  --color-success-soft: #e6f1e9;
+  /* Derived */
+  --color-warning: #b45309;
+  /* Derived: DESIGN.md has no warning color */
+  --color-warning-soft: #fdf4e3;
+  /* Derived */
+  --color-danger: #a23544;
+  /* negative */
+  --color-danger-soft: #f9ecee;
+  /* Derived */
+
+  /* Radius: values from DESIGN.md */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-composer: 20px;
+  --radius-frame: 24px;
+  --radius-panel: 32px;
+  --radius-band: 48px;
+  --radius-full: 9999px;
+
+  /* Semantic aliases used by components */
+  --radius-control: 8px;
+  /* buttons and inputs: rounded.md */
+  --radius-card: 12px;
+  /* cards and dialogs: rounded.lg */
+  --radius-pill: 9999px;
+
+  /* Shadows: from DESIGN.md (elevation) */
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  /* level 1 */
+  --shadow-ring:
+    0 0 0 1px rgb(11 40 51 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.08);
+  /* level 2, drop-shadow part derived */
+  --shadow-overlay: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  /* level 3 */
+  --shadow-glass: 0 8px 32px rgb(1 106 113 / 0.18);
+  /* login glass card: soft teal shadow, derived */
+
+  /* Font sizes that differ from Tailwind's default scale. The rest use the defaults:
+     text-xs 12/16 (caption), text-sm 14/20 (ui), text-base 16/24 (body), text-3xl 30/36 (feature, price),
+     text-4xl 36/40 (section), text-5xl 48 (display, line-height default 1). */
+  --text-story: 1.75rem;
+  --text-story--line-height: 2.1875rem;
+  /* 28/35: news headline */
+  --text-button-lg: 1.125rem;
+  --text-button-lg--line-height: 2.25rem;
+  /* 18/36: large button */
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.21875rem;
+  /* 13/19.5: plugin description */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.03125rem;
+  /* 11/16.5: "NEW" badge */
+
+  /* Tailwind's default scale is raised slightly so the whole UI is easier to read. */
+  --text-xs: 0.8125rem;
+  /* 13px (default 12px) */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  /* 15px (default 14px) */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  /* 17px (default 16px) */
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.1875rem;
+  /* 19px (default 18px) */
+  --text-lg--line-height: 1.75rem;
+  --text-2xl: 1.75rem;
+  /* 28px (default 24px) */
+  --text-2xl--line-height: 2.25rem;
+  --text-3xl: 2.125rem;
+  /* 34px (default 30px) */
+  --text-3xl--line-height: 2.5rem;
+
+  /* Font: system font stack. */
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+/*
+ * Modal animation: the dialog slides up slightly while fading in; the backdrop fades too.
+ */
+dialog.modal {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+dialog.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+dialog.modal::backdrop {
+  background-color: transparent;
+  transition:
+    background-color 180ms ease-out,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+dialog.modal[open]::backdrop {
+  background-color: rgb(11 40 51 / 0.4);
+}
+
+@starting-style {
+  dialog.modal[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  dialog.modal,
+  dialog.modal::backdrop {
+    transition: none;
+  }
+}
