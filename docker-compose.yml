@@ -1,0 +1,87 @@
+services:
+  mysql-identity-access:
+    image: mysql:8.0
+    container_name: wfh-mysql-identity-access
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-identity-data:/var/lib/mysql
+      - ./backend/apps/identity-access/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mysql-attendance:
+    image: mysql:8.0
+    container_name: wfh-mysql-attendance
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-attendance-data:/var/lib/mysql
+      - ./backend/apps/attendance/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  identity-access:
+    build:
+      context: ./backend
+      args:
+        APP: identity-access
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL_IDENTITY: mysql://identity_user:identity_pass@mysql-identity-access:3306/identity_access
+    depends_on:
+      mysql-identity-access:
+        condition: service_healthy
+
+  attendance:
+    build:
+      context: ./backend
+      args:
+        APP: attendance
+    environment:
+      DATABASE_URL_ATTENDANCE: mysql://attendance_user:attendance_pass@mysql-attendance:3306/attendance
+      IDENTITY_SERVICE_URL: http://identity-access:3001
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      mysql-attendance:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: ./backend
+      args:
+        APP: gateway
+    env_file:
+      - ./backend/.env
+    environment:
+      IDENTITY_SERVICE_URL: http://identity-access:3001
+      ATTENDANCE_SERVICE_URL: http://attendance:3002
+      CORS_ORIGIN: http://localhost:8080
+    depends_on:
+      - identity-access
+      - attendance
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+
+volumes:
+  mysql-identity-data:
+  mysql-attendance-data:
