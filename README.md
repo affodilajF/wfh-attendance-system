@@ -46,7 +46,7 @@ Role: Karyawan (`EMPLOYEE`) dan Admin HRD (`HRD`).
 | Riwayat dan monitoring | Employee (riwayat sendiri), HRD (semua presensi) | Melihat daftar presensi karyawan  |
 | Tambah karyawan | Admin HRD | Tambah data karyawan dan akun login secara bersamaan |
 
-### Presensi Clock-In (Karyawan)
+### Presensi Check-In (Karyawan)
 
 Karyawan memilih foto dari kamera atau galeri. Foto di atas 2 MB dikecilkan di browser lalu dikirim ke `POST /attendances`. Attendance Service memeriksa isi file (JPG atau PNG), mencatat waktu server, lalu menyimpan foto dan data presensi. Jika karyawan sudah presensi hari itu maka respons `409 ALREADY_CHECKED_IN` dikirim. Jika penyimpanan ke database gagal, foto yang sudah terunggah dihapus dan tidak ada presensi yang tersimpan.
 
@@ -206,7 +206,7 @@ erDiagram
 | identity_access | users | `users_email_key` | `email` | UNIQUE | Email hanya boleh dipakai satu akun |
 | attendance | attendances | `attendances_employee_id_attendance_date_key` | `employee_id`, `attendance_date` | UNIQUE | Satu presensi per karyawan dalam hari. Dipakai juga untuk menangani dua tombol ditekan bersamaan (race condition) |
 | attendance | attendances | `attendances_checked_in_at_idx` | `checked_in_at` | INDEX | Daftar monitoring terbaru |
-| attendance | attendances | `attendances_employee_id_checked_in_at_idx` | `employee_id`, `checked_in_at` | INDEX | Riwayat presensi per karyawan yang diurutkan berdasarkan waktu clockk-in  |
+| attendance | attendances | `attendances_employee_id_checked_in_at_idx` | `employee_id`, `checked_in_at` | INDEX | Riwayat presensi per karyawan yang diurutkan berdasarkan waktu check-in  |
 
 
 ## Endpoint
