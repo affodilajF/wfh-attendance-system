@@ -9,8 +9,8 @@ datasource db {
 }
 
 model Attendance {
-  id             String   @id @default(uuid())
-  employeeId     String   @map("employee_id")
+  id             String   @id @default(uuid()) @db.Char(36)
+  employeeId     String   @map("employee_id") @db.Char(36)
   attendanceDate DateTime @map("attendance_date") @db.Date
   checkedInAt    DateTime @map("checked_in_at")
   photoPath      String   @map("photo_path") @db.VarChar(500)

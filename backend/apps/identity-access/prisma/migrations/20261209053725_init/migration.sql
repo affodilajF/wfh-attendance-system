@@ -1,11 +1,11 @@
 -- CreateTable
 CREATE TABLE `users` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
+    `id` CHAR(36) NOT NULL,
     `email` VARCHAR(255) NOT NULL,
     `password_hash` VARCHAR(255) NOT NULL,
     `role` ENUM('HRD', 'EMPLOYEE') NOT NULL,
-    `created_by` BIGINT NULL,
-    `updated_by` BIGINT NULL,
+    `created_by` CHAR(36) NULL,
+    `updated_by` CHAR(36) NULL,
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updated_at` DATETIME(3) NOT NULL,
 
@@ -15,12 +15,12 @@ CREATE TABLE `users` (
 
 -- CreateTable
 CREATE TABLE `employees` (
-    `id` BIGINT NOT NULL,
+    `id` CHAR(36) NOT NULL,
     `name` VARCHAR(255) NOT NULL,
     `position` VARCHAR(255) NOT NULL,
     `department` VARCHAR(255) NOT NULL,
-    `created_by` BIGINT NULL,
-    `updated_by` BIGINT NULL,
+    `created_by` CHAR(36) NULL,
+    `updated_by` CHAR(36) NULL,
     `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updated_at` DATETIME(3) NOT NULL,
 

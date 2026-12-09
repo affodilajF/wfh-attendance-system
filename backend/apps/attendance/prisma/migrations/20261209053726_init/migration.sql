@@ -1,7 +1,7 @@
 -- CreateTable
 CREATE TABLE `attendances` (
-    `id` BIGINT NOT NULL AUTO_INCREMENT,
-    `employee_id` BIGINT NOT NULL,
+    `id` CHAR(36) NOT NULL,
+    `employee_id` CHAR(36) NOT NULL,
     `attendance_date` DATE NOT NULL,
     `checked_in_at` DATETIME(3) NOT NULL,
     `photo_path` VARCHAR(500) NOT NULL,
