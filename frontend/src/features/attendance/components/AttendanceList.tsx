@@ -1,6 +1,6 @@
 import { DataTable, type Column } from '@/components/common/DataTable';
 import { Pagination } from '@/components/common/Pagination';
-import { formatDate, formatTime } from '@/lib/date';
+import { formatHourMinute, formatTableDate } from '@/lib/date';
 import type { ApiError } from '@/lib/error';
 import type { Paginated } from '@/types/api';
 import type { Attendance } from '@/types/attendance';
@@ -30,8 +30,8 @@ interface AttendanceListProps {
   toolbar?: ReactNode;
 }
 
-const dateColumn: Column<Attendance> = { header: 'Tanggal', cell: (a) => formatDate(a.checkedInAt) };
-const timeColumn: Column<Attendance> = { header: 'Jam', cell: (a) => formatTime(a.checkedInAt) };
+const dateColumn: Column<Attendance> = { header: 'Tanggal', cell: (a) => formatTableDate(a.checkedInAt) };
+const timeColumn: Column<Attendance> = { header: 'Jam (WIB)', cell: (a) => formatHourMinute(a.checkedInAt) };
 
 export function AttendanceList({
   result,

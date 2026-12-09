@@ -45,11 +45,6 @@ export function jakartaDate(date: Date = new Date()): string {
   }).format(date);
 }
 
-export function formatClock(date: Date): string {
-  const { time, zone } = clockParts(date);
-  return `${time} ${zone}`.trim();
-}
-
 export function clockParts(date: Date): { time: string; zone: string } {
   const time = new Intl.DateTimeFormat('id-ID', {
     timeZone: JAKARTA_TZ,
@@ -70,13 +65,23 @@ export function formatLongDate(date: Date): string {
   }).format(date);
 }
 
-export function formatDate(value: Date | string, timeZone: string = JAKARTA_TZ): string {
-  const date = typeof value === 'string' ? new Date(value) : value;
-  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(date);
-}
-
 export function formatTime(iso: string, timeZone: string = JAKARTA_TZ): string {
   const date = new Date(iso);
   const time = new Intl.DateTimeFormat('id-ID', { timeZone, hour: '2-digit', minute: '2-digit' }).format(date);
   return `${time} ${zoneLabel(timeZone, date)}`.trim();
+}
+
+export function formatTableDate(value: Date | string): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: JAKARTA_TZ,
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(date);
+}
+
+export function formatHourMinute(iso: string): string {
+  const date = new Date(iso);
+  return new Intl.DateTimeFormat('en-GB', { timeZone: JAKARTA_TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
 }

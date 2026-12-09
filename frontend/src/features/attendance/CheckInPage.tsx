@@ -52,7 +52,7 @@ export function CheckInPage() {
             <AttendanceCard checkedInAt={checkedInAt} />
             {checkedInAt && latest && (
               <Card className="space-y-5">
-                <SectionHeading title="Bukti presensi hari ini" description="Foto yang kamu kirim saat presensi." />
+                <SectionHeading title="Bukti presensi hari ini" description="" />
                 <AttendancePhoto src={latest.photoUrl} size="lg" />
               </Card>
             )}
