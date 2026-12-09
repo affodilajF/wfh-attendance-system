@@ -91,7 +91,7 @@ export function PhotoPicker({ onChange, disabled = false, serverError }: PhotoPi
           <div className="space-y-1">
             <p className="text-sm font-medium text-text">Belum ada foto</p>
             <p className="text-xs text-text-muted">
-              JPG atau PNG, maksimal 2 MB. Foto yang lebih besar dikecilkan otomatis.
+              JPG atau PNG, maksimal 2 MB.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">

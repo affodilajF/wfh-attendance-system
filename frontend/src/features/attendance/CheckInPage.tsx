@@ -60,7 +60,7 @@ export function CheckInPage() {
               <Card className="space-y-5">
                 <SectionHeading
                   title="Foto presensi"
-                  description="Ambil atau pilih foto sebagai bukti kehadiran, lalu kirim."
+                  description=""
                 />
                 <CheckInForm onDone={reload} />
               </Card>
