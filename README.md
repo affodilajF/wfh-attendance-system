@@ -273,6 +273,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:8080/
    ```bash
    cd backend
    npm install
+   npm run generate
    npm run seed
    cd ..
    ```

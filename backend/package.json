@@ -25,6 +25,7 @@
     "start:dev:all": "concurrently -n gateway,identity-access,attendance \"npm:start:gateway\" \"npm:start:identity-access\" \"npm:start:attendance\"",
     "db:identity-access": "dotenv -e .env -- prisma migrate dev --schema apps/identity-access/prisma/schema.prisma",
     "db:attendance": "dotenv -e .env -- prisma migrate dev --schema apps/attendance/prisma/schema.prisma",
+    "generate": "prisma generate --schema apps/identity-access/prisma/schema.prisma && prisma generate --schema apps/attendance/prisma/schema.prisma",
     "seed:identity-access": "tsx --env-file=.env apps/identity-access/prisma/seed.ts",
     "seed": "npm run seed:identity-access"
   },
