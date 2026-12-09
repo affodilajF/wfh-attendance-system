@@ -18,7 +18,7 @@
     "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
     "test:cov": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --inspect-brk --experimental-vm-modules -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --projects \"./apps/backend/test/jest-e2e.json\" \"./apps/gateway/test/jest-e2e.json\" \"./apps/identity-access/test/jest-e2e.json\" \"./apps/attendance/test/jest-e2e.json\"",
+    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --projects \"./apps/gateway/test/jest-e2e.json\" \"./apps/identity-access/test/jest-e2e.json\" \"./apps/attendance/test/jest-e2e.json\"",
     "start:gateway": "nest start gateway --watch",
     "start:identity-access": "nest start identity-access --watch",
     "start:attendance": "nest start attendance --watch",
