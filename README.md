@@ -1,4 +1,4 @@
-# WFH Attendance System
+ # WFH Attendance System
 
 ## Technology
 
@@ -15,15 +15,15 @@
 
 ## Architecture
 
-![alt text](arch.png)
+![arch.png](arch.png)
 
 | Komponen | Peran |
 |---|---|
-| Aplikasi Web | Tampilan untuk karyawan dan HRD. Berjalan di browser dan dimuat dari Nginx. |
+| Aplikasi Web | Tampilan untuk karyawan dan HRD. Berjalan di browser dan dimuat dari container frontend. |
 | API Gateway | Single entry point. Memeriksa JWT dari cookie lalu meneruskan permintaan.  |
 | Identity & Access Service | Login, logout, ganti dan reset password, data karyawan, dan endpoint internal data karyawan |
 | Attendance Service | Presensi, riwayat, monitoring |
-| Nginx | Web server di container frontend (port 8080). Menyajikan file aplikasi web dan meneruskan `/api/*` ke API Gateway |
+| Nginx | Pintu masuk di port 8080, berjalan di container `edge`. Meneruskan `/api/*` ke API Gateway dan `/` ke container frontend |
 | Folder uploads | Tempat foto presensi disimpan. Di-mount ke container Attendance Service |
 
 Aturan utama:
@@ -229,12 +229,12 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:8080/
 | GET | `/auth/me` | Login | Melihat profil sendiri |
 | PATCH | `/auth/password` | Login | Ganti password sendiri |
 | PATCH | `/auth/users/:id/password` | HRD | Reset password karyawan |
-| GET | `/employees` | HRD | Daftar karyawan, pagination dan pencarian nama atau email |
+| GET | `/employees` | HRD | Daftar karyawan dengan pagination dan pencarian nama atau email |
 | GET | `/employees/:id` | HRD | Detail karyawan |
 | POST | `/employees` | HRD | Tambah karyawan beserta akun login |
 | PATCH | `/employees/:id` | HRD | Ubah nama, jabatan, atau departemen |
 | POST | `/attendances` | EMPLOYEE | Kirim presensi hari ini dengan foto |
-| GET | `/attendances` | HRD | Seluruh presensi diurutkan dari yang paling baru, dapat di filter dengan satu tanggal  |
+| GET | `/attendances` | HRD | Seluruh presensi diurutkan dari yang paling baru dan dapat di filter dengan satu tanggal  |
 | GET | `/attendances/employees/:employeeId` | Pemilik atau HRD | Riwayat presensi per karyawan, bisa difilter satu tanggal |
 | GET | `/attendances/:id/photo` | Pemilik atau HRD | Foto presensi |
 | POST | `/internal/employees/batchGet` | Internal | Ambil data karyawan berdasarkan daftar ID. Hanya dapat di akses dari services, tidak dapat diakses dari luar. |
