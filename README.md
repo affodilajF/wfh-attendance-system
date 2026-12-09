@@ -11,6 +11,7 @@
 | Upload file | Multer (penyimpanan foto di disk lokal) |
 | Container | Docker dan Docker Compose untuk MySQL, backend, dan frontend |
 | Web server | nginx |
+| Testing | Jest (e2e) |
 
 ## Architecture
 
@@ -234,7 +235,7 @@ Semua endpoint diakses lewat API Gateway dengan base URL `http://localhost:8080/
 | PATCH | `/employees/:id` | HRD | Ubah nama, jabatan, atau departemen |
 | POST | `/attendances` | EMPLOYEE | Kirim presensi hari ini dengan foto |
 | GET | `/attendances` | HRD | Seluruh presensi diurutkan dari yang paling baru, dapat di filter dengan satu tanggal  |
-| GET | `/attendances/employees/:employeeId` | Pemilik atau HRD | Riwayat presensi per karyawan, bisa difilter satu tanggal (`attendanceDate`) |
+| GET | `/attendances/employees/:employeeId` | Pemilik atau HRD | Riwayat presensi per karyawan, bisa difilter satu tanggal |
 | GET | `/attendances/:id/photo` | Pemilik atau HRD | Foto presensi |
 | POST | `/internal/employees/batchGet` | Internal | Ambil data karyawan berdasarkan daftar ID. Hanya dapat di akses dari services, tidak dapat diakses dari luar. |
 

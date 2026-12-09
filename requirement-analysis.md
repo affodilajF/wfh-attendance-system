@@ -12,7 +12,7 @@ Dokumen ini merangkum requirement dan edge case dari tiga domain yaitu  **Auth**
 
 - Waktu presensi dicatat oleh server dan disimpan dalam UTC.
 - Tanggal presensi yang dipakai untuk aturan satu presensi per hari dihitung berdasarkan tanggal WIB (Asia/Jakarta).
-- Semua tanggal dan jam yang ditampilkan ke user (Employee dan HRD) memakai WIB/
+- Semua tanggal dan jam yang ditampilkan ke user (Employee dan HRD) memakai WIB.
 
 ---
 
